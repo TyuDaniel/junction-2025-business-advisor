@@ -82,24 +82,26 @@ export function generateChecklist(intakeData: IntakeData): ChecklistItem[] {
     });
   }
 
+  // Determine if user is EU student
+  const isEUStudent = aboutYou.immigrantBackground === 'yes' &&
+                     (aboutYou.countryOfOrigin?.toLowerCase().includes('ireland') ||
+                      aboutYou.countryOfOrigin?.toLowerCase().includes('eu'));
+
   // Additional documents for international founders
   if (aboutYou.immigrantBackground === 'yes') {
-    const isEUStudent = aboutYou.countryOfOrigin?.toLowerCase().includes('ireland') || 
-                       aboutYou.countryOfOrigin?.toLowerCase().includes('eu');
-    
     if (isEUStudent) {
       items.push({
         id: 'eu-docs',
         text: 'Bring your EU passport or national ID card',
         checked: false,
       });
-      
+
       items.push({
         id: 'student-docs',
         text: 'Bring your student ID and any study permit documentation (if applicable)',
         checked: false,
       });
-      
+
       items.push({
         id: 'university-info',
         text: 'Bring information about your university and study program (some advisors can help connect you with university entrepreneurship resources)',
@@ -115,17 +117,13 @@ export function generateChecklist(intakeData: IntakeData): ChecklistItem[] {
   }
 
   // Student-specific items
-  const isEUStudent = aboutYou.immigrantBackground === 'yes' && 
-                     (aboutYou.countryOfOrigin?.toLowerCase().includes('ireland') || 
-                      aboutYou.countryOfOrigin?.toLowerCase().includes('eu'));
-  
   if (isEUStudent) {
     items.push({
       id: 'student-balance',
       text: 'Prepare to discuss how you plan to balance your studies with running a business',
       checked: false,
     });
-    
+
     items.push({
       id: 'student-funding',
       text: 'If interested in student-specific funding, bring information about your university and any existing grants or scholarships',

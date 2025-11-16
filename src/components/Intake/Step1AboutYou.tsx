@@ -3,10 +3,10 @@ import { useIntake } from '../../context/IntakeContext';
 import { useLanguage } from '../../context/LanguageContext';
 import type { AboutYou } from '../../types/intake';
 
-interface Step1AboutYouProps {
+type Step1AboutYouProps = {
   onNext: () => void;
   onBack?: () => void;
-}
+};
 
 export default function Step1AboutYou({ onNext, onBack }: Step1AboutYouProps) {
   const { intakeData, updateAboutYou } = useIntake();
@@ -208,5 +208,5 @@ export default function Step1AboutYou({ onNext, onBack }: Step1AboutYouProps) {
       </form>
     </div>
   );
-}
+};
 

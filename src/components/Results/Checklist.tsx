@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import type { ChecklistItem } from '../../types/intake';
 
-interface ChecklistProps {
+type ChecklistProps = {
   items: ChecklistItem[];
-}
+};
 
 export default function Checklist({ items: initialItems }: ChecklistProps) {
   const [items, setItems] = useState<ChecklistItem[]>(initialItems);
@@ -42,5 +42,5 @@ export default function Checklist({ items: initialItems }: ChecklistProps) {
       </div>
     </div>
   );
-}
+};
 

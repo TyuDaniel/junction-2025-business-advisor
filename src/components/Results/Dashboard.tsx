@@ -1,31 +1,34 @@
 import { useIntake } from '../../context/IntakeContext';
 import { useNavigate } from 'react-router-dom';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo } from 'react';
 import { generateRoadmap } from '../../utils/roadmapGenerator';
 import { generateChecklist } from '../../utils/checklistGenerator';
 import { generateAdvisorBrief } from '../../utils/advisorBriefGenerator';
 import Roadmap from './Roadmap';
 import Checklist from './Checklist';
 import AdvisorSummary from './AdvisorSummary';
-import type { RoadmapStep, ChecklistItem, AdvisorBrief } from '../../types/intake';
 
 export default function Dashboard() {
   const { intakeData } = useIntake();
   const navigate = useNavigate();
-  const [roadmap, setRoadmap] = useState<RoadmapStep[]>([]);
-  const [checklist, setChecklist] = useState<ChecklistItem[]>([]);
-  const [advisorBrief, setAdvisorBrief] = useState<AdvisorBrief | null>(null);
 
   useEffect(() => {
     if (!intakeData) {
       navigate('/');
-      return;
     }
-
-    setRoadmap(generateRoadmap(intakeData));
-    setChecklist(generateChecklist(intakeData));
-    setAdvisorBrief(generateAdvisorBrief(intakeData));
   }, [intakeData, navigate]);
+
+  const roadmap = useMemo(() => {
+    return intakeData ? generateRoadmap(intakeData) : [];
+  }, [intakeData]);
+
+  const checklist = useMemo(() => {
+    return intakeData ? generateChecklist(intakeData) : [];
+  }, [intakeData]);
+
+  const advisorBrief = useMemo(() => {
+    return intakeData ? generateAdvisorBrief(intakeData) : null;
+  }, [intakeData]);
 
   if (!intakeData) {
     return null;
@@ -60,5 +63,5 @@ export default function Dashboard() {
       </div>
     </div>
   );
-}
+};
 

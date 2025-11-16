@@ -2,10 +2,10 @@ import { useState } from 'react';
 import { useIntake } from '../../context/IntakeContext';
 import type { BusinessIdea } from '../../types/intake';
 
-interface Step2BusinessIdeaProps {
+type Step2BusinessIdeaProps = {
   onNext: () => void;
   onBack: () => void;
-}
+};
 
 export default function Step2BusinessIdea({ onNext, onBack }: Step2BusinessIdeaProps) {
   const { intakeData, updateBusinessIdea } = useIntake();
@@ -21,10 +21,6 @@ export default function Step2BusinessIdea({ onNext, onBack }: Step2BusinessIdeaP
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.description.trim()) {
-      alert('Please describe your business idea.');
-      return;
-    }
     updateBusinessIdea(formData);
     onNext();
   };
@@ -168,5 +164,5 @@ export default function Step2BusinessIdea({ onNext, onBack }: Step2BusinessIdeaP
       </form>
     </div>
   );
-}
+};
 

@@ -1,21 +1,21 @@
 import { useIntake } from '../../context/IntakeContext';
 import { useNavigate } from 'react-router-dom';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo } from 'react';
 import { generateAdvisorBrief } from '../../utils/advisorBriefGenerator';
-import type { AdvisorBrief as AdvisorBriefType } from '../../types/intake';
 
 export default function AdvisorBriefView() {
   const { intakeData } = useIntake();
   const navigate = useNavigate();
-  const [brief, setBrief] = useState<AdvisorBriefType | null>(null);
 
   useEffect(() => {
     if (!intakeData) {
       navigate('/');
-      return;
     }
-    setBrief(generateAdvisorBrief(intakeData));
   }, [intakeData, navigate]);
+
+  const brief = useMemo(() => {
+    return intakeData ? generateAdvisorBrief(intakeData) : null;
+  }, [intakeData]);
 
   if (!brief) {
     return null;
@@ -154,5 +154,5 @@ export default function AdvisorBriefView() {
       </div>
     </div>
   );
-}
+};
 

@@ -3,11 +3,11 @@ import type { ReactNode } from 'react';
 
 type Language = 'EN' | 'FI';
 
-interface LanguageContextType {
+type LanguageContextType = {
   language: Language;
   setLanguage: (lang: Language) => void;
   t: (key: string) => string;
-}
+};
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
@@ -179,6 +179,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     </LanguageContext.Provider>
   );
 }
+
+export type { LanguageContextType, Language };
 
 export function useLanguage() {
   const context = useContext(LanguageContext);

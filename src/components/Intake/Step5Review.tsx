@@ -2,10 +2,10 @@ import { useIntake } from '../../context/IntakeContext';
 import { useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 
-interface Step5ReviewProps {
+type Step5ReviewProps = {
   onBack: () => void;
   onEditStep: (step: number) => void;
-}
+};
 
 export default function Step5Review({ onBack, onEditStep }: Step5ReviewProps) {
   const { intakeData } = useIntake();
@@ -25,7 +25,7 @@ export default function Step5Review({ onBack, onEditStep }: Step5ReviewProps) {
     }, loadingTime);
   };
 
-  const formatValue = (value: any): string => {
+  const formatValue = (value: string | boolean | string[] | undefined | null): string => {
     if (typeof value === 'boolean') return value ? 'Yes' : 'No';
     if (typeof value === 'string') {
       if (value.includes('-')) {
@@ -147,5 +147,5 @@ export default function Step5Review({ onBack, onEditStep }: Step5ReviewProps) {
       )}
     </div>
   );
-}
+};
 

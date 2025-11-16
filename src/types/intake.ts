@@ -44,7 +44,7 @@ export type BusinessPlanStatus = 'no' | 'started' | 'ready';
 
 export type Timeline = 'within-3-months' | '3-12-months' | 'more-than-year';
 
-export interface AboutYou {
+export type AboutYou = {
   inFinland: boolean;
   inEspoo: LocationStatus;
   immigrantBackground: ImmigrantBackground;
@@ -52,51 +52,51 @@ export interface AboutYou {
   preferredLanguage: string;
   previousExperience: PreviousExperience;
   residencePermitQuestion: boolean;
-}
+};
 
-export interface BusinessIdea {
+export type BusinessIdea = {
   name?: string;
   description: string;
   businessType: BusinessType;
   legalForm: LegalForm;
   stage: BusinessStage;
-}
+};
 
-export interface Experience {
+export type Experience = {
   knowledgeLevel: KnowledgeLevel;
   selectedTopics: Topic[];
   otherTopic?: string;
   businessPlanStatus: BusinessPlanStatus;
-}
+};
 
-export interface Questions {
+export type Questions = {
   topQuestions: string[];
   concerns: string;
   timeline: Timeline;
-}
+};
 
-export interface IntakeData {
+export type IntakeData = {
   aboutYou: AboutYou;
   businessIdea: BusinessIdea;
   experience: Experience;
   questions: Questions;
-}
+};
 
-export interface RoadmapStep {
+export type RoadmapStep = {
   id: number;
   title: string;
   description: string;
   preparationItems: string[];
   relatedConcerns?: string;
-}
+};
 
-export interface ChecklistItem {
+export type ChecklistItem = {
   id: string;
   text: string;
   checked: boolean;
-}
+};
 
-export interface AdvisorBrief {
+export type AdvisorBrief = {
   clientType: string;
   background: string;
   stage: string;
@@ -112,6 +112,6 @@ export interface AdvisorBrief {
     documentsPrepared: string;
   };
   recommendedFocus: string[];
-}
+};
 
 

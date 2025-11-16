@@ -1,8 +1,8 @@
 import type { RoadmapStep } from '../../types/intake';
 
-interface RoadmapProps {
+type RoadmapProps = {
   steps: RoadmapStep[];
-}
+};
 
 export default function Roadmap({ steps }: RoadmapProps) {
   return (
@@ -43,5 +43,5 @@ export default function Roadmap({ steps }: RoadmapProps) {
       </div>
     </div>
   );
-}
+};
 

@@ -1,9 +1,9 @@
 import { useNavigate } from 'react-router-dom';
 import type { AdvisorBrief } from '../../types/intake';
 
-interface AdvisorSummaryProps {
+type AdvisorSummaryProps = {
   brief: AdvisorBrief;
-}
+};
 
 export default function AdvisorSummary({ brief }: AdvisorSummaryProps) {
   const navigate = useNavigate();
@@ -59,5 +59,5 @@ export default function AdvisorSummary({ brief }: AdvisorSummaryProps) {
       </button>
     </div>
   );
-}
+};
 

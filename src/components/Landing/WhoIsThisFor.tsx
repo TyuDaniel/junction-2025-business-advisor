@@ -35,5 +35,5 @@ export default function WhoIsThisFor() {
       </div>
     </section>
   );
-}
+};
 

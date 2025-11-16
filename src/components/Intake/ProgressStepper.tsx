@@ -1,9 +1,9 @@
 import { useLanguage } from '../../context/LanguageContext';
 
-interface ProgressStepperProps {
+type ProgressStepperProps = {
   currentStep: number;
   totalSteps?: number;
-}
+};
 
 export default function ProgressStepper({ currentStep }: ProgressStepperProps) {
   const { t } = useLanguage();
@@ -116,5 +116,5 @@ export default function ProgressStepper({ currentStep }: ProgressStepperProps) {
       </div>
     </div>
   );
-}
+};
 

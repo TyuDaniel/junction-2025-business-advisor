@@ -2,14 +2,14 @@ import { createContext, useContext, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { IntakeData, AboutYou, BusinessIdea, Experience, Questions } from '../types/intake';
 
-interface IntakeContextType {
+type IntakeContextType = {
   intakeData: IntakeData | null;
   updateAboutYou: (data: AboutYou) => void;
   updateBusinessIdea: (data: BusinessIdea) => void;
   updateExperience: (data: Experience) => void;
   updateQuestions: (data: Questions) => void;
   resetIntake: () => void;
-}
+};
 
 const IntakeContext = createContext<IntakeContextType | undefined>(undefined);
 
@@ -90,6 +90,8 @@ export function IntakeProvider({ children }: { children: ReactNode }) {
     </IntakeContext.Provider>
   );
 }
+
+export type { IntakeContextType };
 
 export function useIntake() {
   const context = useContext(IntakeContext);

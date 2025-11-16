@@ -2,10 +2,10 @@ import { useState } from 'react';
 import { useIntake } from '../../context/IntakeContext';
 import type { Experience, Topic } from '../../types/intake';
 
-interface Step3ExperienceProps {
+type Step3ExperienceProps = {
   onNext: () => void;
   onBack: () => void;
-}
+};
 
 export default function Step3Experience({ onNext, onBack }: Step3ExperienceProps) {
   const { intakeData, updateExperience } = useIntake();
@@ -170,5 +170,5 @@ export default function Step3Experience({ onNext, onBack }: Step3ExperienceProps
       </form>
     </div>
   );
-}
+};
 

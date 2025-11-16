@@ -1,73 +1,51 @@
-# React + TypeScript + Vite
+# Espoo Business Advisor
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A web application designed to help entrepreneurs prepare for their first business advisory meeting in Espoo, Finland. This tool provides personalized guidance, checklists, and roadmaps based on the user's specific situation and business needs.
 
-Currently, two official plugins are available:
+## Overview
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+This application guides aspiring entrepreneurs through a structured intake process to understand their background, business idea, experience level, and specific questions. Based on this information, it generates:
 
-## React Compiler
+- **Personalized Roadmap**: Step-by-step guidance tailored to their needs
+- **Pre-Meeting Checklist**: Items to prepare before meeting with a business advisor
+- **Advisor Brief**: A summary document to share with their business advisor
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Features
 
-## Expanding the ESLint configuration
+- **Multi-step Intake Wizard**: User-friendly form with progress tracking
+- **Bilingual Support**: English and Finnish language options
+- **Intelligent Personalization**: Adapts content based on immigration status, previous business experience, knowledge level, and specific topics of interest
+- **Responsive Design**: Works seamlessly on desktop and mobile devices
+- **Dark Mode UI**: Modern, accessible interface
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Tech Stack
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- React 19 with TypeScript
+- Vite 7
+- React Router v7
+- Tailwind CSS
+- React Icons
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Getting Started
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+To run the application, simply execute:
+
+```bash
+./start.sh
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+The application will be available at `http://localhost:5173`
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Target Audience
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- First-time entrepreneurs
+- International founders/immigrants starting businesses in Finland
+- Experienced founders new to the Finnish business environment
+- Anyone seeking guidance before meeting with a business advisor in Espoo
+
+## How It Works
+
+1. **Landing Page**: Users learn about the tool and its benefits
+2. **Intake Wizard**: 5-step process collecting user information
+3. **Results Dashboard**: Displays personalized roadmap, checklist, and advisor brief
+4. **Advisor Brief**: Detailed view optimized for advisors to understand the client

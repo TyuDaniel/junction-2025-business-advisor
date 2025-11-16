@@ -2,10 +2,10 @@ import { useState } from 'react';
 import { useIntake } from '../../context/IntakeContext';
 import type { Questions } from '../../types/intake';
 
-interface Step4QuestionsProps {
+type Step4QuestionsProps = {
   onNext: () => void;
   onBack: () => void;
-}
+};
 
 export default function Step4Questions({ onNext, onBack }: Step4QuestionsProps) {
   const { intakeData, updateQuestions } = useIntake();
@@ -109,5 +109,5 @@ export default function Step4Questions({ onNext, onBack }: Step4QuestionsProps) 
       </form>
     </div>
   );
-}
+};
 
