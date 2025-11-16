@@ -67,7 +67,7 @@ export default function Step1AboutYou({ onNext, onBack }: Step1AboutYouProps) {
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">
+          <label className="block text-sm font-medium text-gray-300 mb-2">
             Do you currently live in Espoo?
           </label>
           <div className="flex flex-wrap gap-4">
@@ -89,7 +89,7 @@ export default function Step1AboutYou({ onNext, onBack }: Step1AboutYouProps) {
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">
+          <label className="block text-sm font-medium text-gray-300 mb-2">
             Do you have an immigrant / international background?
           </label>
           <p className="text-sm text-gray-500 mb-3">
@@ -113,7 +113,7 @@ export default function Step1AboutYou({ onNext, onBack }: Step1AboutYouProps) {
           </div>
           {formData.immigrantBackground === 'yes' && (
             <div className="mt-4">
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-medium text-gray-300 mb-2">
                 Country of origin (optional)
               </label>
               <input
@@ -128,7 +128,7 @@ export default function Step1AboutYou({ onNext, onBack }: Step1AboutYouProps) {
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">
+          <label className="block text-sm font-medium text-gray-300 mb-2">
             What is your preferred language?
           </label>
           <select
@@ -144,7 +144,7 @@ export default function Step1AboutYou({ onNext, onBack }: Step1AboutYouProps) {
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">
+          <label className="block text-sm font-medium text-gray-300 mb-2">
             Have you started a company before?
           </label>
           <div className="space-y-2">
@@ -168,7 +168,7 @@ export default function Step1AboutYou({ onNext, onBack }: Step1AboutYouProps) {
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">
+          <label className="block text-sm font-medium text-gray-300 mb-2">
             Do you already have a residence permit question related to business?
           </label>
           <div className="flex gap-4">

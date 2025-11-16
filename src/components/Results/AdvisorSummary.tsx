@@ -10,29 +10,29 @@ export default function AdvisorSummary({ brief }: AdvisorSummaryProps) {
 
   return (
     <div className="card">
-      <h2 className="text-2xl font-bold text-gray-900 mb-6">Summary for your advisor</h2>
-      <p className="text-gray-600 mb-6">
+      <h2 className="text-2xl font-bold text-white mb-6">Summary for your advisor</h2>
+      <p className="text-gray-300 mb-6">
         Share this summary with your business advisor to help them understand your situation before your meeting.
       </p>
       
-      <div className="bg-gray-50 rounded-lg p-6 space-y-4">
+      <div className="bg-gray-700 rounded-lg p-6 space-y-4">
         <div>
-          <h3 className="text-sm font-semibold text-gray-700 uppercase tracking-wide mb-2">Your profile snapshot</h3>
-          <p className="text-gray-900">
+          <h3 className="text-sm font-semibold text-gray-300 uppercase tracking-wide mb-2">Your profile snapshot</h3>
+          <p className="text-white">
             {brief.clientType} with {brief.background.toLowerCase()} background, planning a {brief.businessIdea.type.toLowerCase()} in Espoo.
           </p>
         </div>
 
         <div>
-          <h3 className="text-sm font-semibold text-gray-700 uppercase tracking-wide mb-2">Your business idea</h3>
-          <p className="text-gray-900">{brief.businessIdea.description}</p>
+          <h3 className="text-sm font-semibold text-gray-300 uppercase tracking-wide mb-2">Your business idea</h3>
+          <p className="text-white">{brief.businessIdea.description}</p>
         </div>
 
         <div>
-          <h3 className="text-sm font-semibold text-gray-700 uppercase tracking-wide mb-2">Your selected main topics</h3>
+          <h3 className="text-sm font-semibold text-gray-300 uppercase tracking-wide mb-2">Your selected main topics</h3>
           <div className="flex flex-wrap gap-2">
             {brief.needs.map((need, index) => (
-              <span key={index} className="px-3 py-1 bg-primary-100 text-primary-700 rounded-full text-sm">
+              <span key={index} className="px-3 py-1 bg-primary-600 text-white rounded-full text-sm">
                 {need}
               </span>
             ))}
@@ -41,8 +41,8 @@ export default function AdvisorSummary({ brief }: AdvisorSummaryProps) {
 
         {brief.keyQuestions.length > 0 && (
           <div>
-            <h3 className="text-sm font-semibold text-gray-700 uppercase tracking-wide mb-2">Your top questions</h3>
-            <ol className="list-decimal list-inside space-y-1 text-gray-900">
+            <h3 className="text-sm font-semibold text-gray-300 uppercase tracking-wide mb-2">Your top questions</h3>
+            <ol className="list-decimal list-inside space-y-1 text-white">
               {brief.keyQuestions.map((question, index) => (
                 <li key={index}>{question}</li>
               ))}

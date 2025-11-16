@@ -40,29 +40,29 @@ export default function Step5Review({ onBack, onEditStep }: Step5ReviewProps) {
 
   return (
     <div className="max-w-3xl mx-auto">
-      <h2 className="text-2xl font-bold text-gray-900 mb-2">Review & submit</h2>
-      <p className="text-gray-600 mb-8">
+      <h2 className="text-2xl font-bold text-white mb-2">Review & submit</h2>
+      <p className="text-gray-300 mb-8">
         Please review your information before generating your personalized plan.
       </p>
 
       {isGenerating ? (
         <div className="text-center py-12">
           <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600 mb-4"></div>
-          <p className="text-lg text-gray-700">Creating your personalized Espoo startup roadmap...</p>
+          <p className="text-lg text-gray-300">Creating your personalized Espoo startup roadmap...</p>
         </div>
       ) : (
         <div className="space-y-6">
           <div className="card">
             <div className="flex justify-between items-center mb-4">
-              <h3 className="text-lg font-semibold text-gray-900">About you</h3>
+              <h3 className="text-lg font-semibold text-white">About you</h3>
               <button
                 onClick={() => onEditStep(1)}
-                className="text-sm text-primary-600 hover:text-primary-700"
+                className="text-sm text-primary-400 hover:text-primary-300"
               >
                 Edit
               </button>
             </div>
-            <div className="space-y-2 text-sm text-gray-600">
+            <div className="space-y-2 text-sm text-gray-300">
               <p><strong>In Finland:</strong> {formatValue(intakeData.aboutYou.inFinland)}</p>
               <p><strong>In Espoo:</strong> {formatValue(intakeData.aboutYou.inEspoo)}</p>
               <p><strong>Background:</strong> {formatValue(intakeData.aboutYou.immigrantBackground)}</p>
@@ -77,15 +77,15 @@ export default function Step5Review({ onBack, onEditStep }: Step5ReviewProps) {
 
           <div className="card">
             <div className="flex justify-between items-center mb-4">
-              <h3 className="text-lg font-semibold text-gray-900">Business idea</h3>
+              <h3 className="text-lg font-semibold text-white">Business idea</h3>
               <button
                 onClick={() => onEditStep(2)}
-                className="text-sm text-primary-600 hover:text-primary-700"
+                className="text-sm text-primary-400 hover:text-primary-300"
               >
                 Edit
               </button>
             </div>
-            <div className="space-y-2 text-sm text-gray-600">
+            <div className="space-y-2 text-sm text-gray-300">
               {intakeData.businessIdea.name && (
                 <p><strong>Name:</strong> {intakeData.businessIdea.name}</p>
               )}
@@ -98,15 +98,15 @@ export default function Step5Review({ onBack, onEditStep }: Step5ReviewProps) {
 
           <div className="card">
             <div className="flex justify-between items-center mb-4">
-              <h3 className="text-lg font-semibold text-gray-900">Experience & topics</h3>
+              <h3 className="text-lg font-semibold text-white">Experience & topics</h3>
               <button
                 onClick={() => onEditStep(3)}
-                className="text-sm text-primary-600 hover:text-primary-700"
+                className="text-sm text-primary-400 hover:text-primary-300"
               >
                 Edit
               </button>
             </div>
-            <div className="space-y-2 text-sm text-gray-600">
+            <div className="space-y-2 text-sm text-gray-300">
               <p><strong>Knowledge level:</strong> {formatValue(intakeData.experience.knowledgeLevel)}</p>
               <p><strong>Selected topics:</strong> {intakeData.experience.selectedTopics.length > 0 ? intakeData.experience.selectedTopics.join(', ') : 'None'}</p>
               <p><strong>Business plan:</strong> {formatValue(intakeData.experience.businessPlanStatus)}</p>
@@ -115,15 +115,15 @@ export default function Step5Review({ onBack, onEditStep }: Step5ReviewProps) {
 
           <div className="card">
             <div className="flex justify-between items-center mb-4">
-              <h3 className="text-lg font-semibold text-gray-900">Key questions</h3>
+              <h3 className="text-lg font-semibold text-white">Key questions</h3>
               <button
                 onClick={() => onEditStep(4)}
-                className="text-sm text-primary-600 hover:text-primary-700"
+                className="text-sm text-primary-400 hover:text-primary-300"
               >
                 Edit
               </button>
             </div>
-            <div className="space-y-2 text-sm text-gray-600">
+            <div className="space-y-2 text-sm text-gray-300">
               {intakeData.questions.topQuestions.filter(q => q.trim()).map((q, i) => (
                 <p key={i}><strong>Question {i + 1}:</strong> {q}</p>
               ))}

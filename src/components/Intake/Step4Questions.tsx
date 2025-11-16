@@ -38,19 +38,19 @@ export default function Step4Questions({ onNext, onBack }: Step4QuestionsProps) 
 
   return (
     <div className="max-w-3xl mx-auto">
-      <h2 className="text-2xl font-bold text-gray-900 mb-2">Your questions & concerns</h2>
-      <p className="text-gray-600 mb-8">
+      <h2 className="text-2xl font-bold text-white mb-2">Your questions & concerns</h2>
+      <p className="text-gray-300 mb-8">
         Share what you'd like to discuss with your advisor.
       </p>
 
       <form onSubmit={handleSubmit} className="space-y-6">
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">
+          <label className="block text-sm font-medium text-gray-300 mb-2">
             What are the 1–3 biggest questions you want to ask your advisor?
           </label>
           {[0, 1, 2].map((index) => (
             <div key={index} className="mb-4">
-              <label className="block text-sm text-gray-600 mb-1">
+              <label className="block text-sm text-gray-400 mb-1">
                 Question {index + 1}
               </label>
               <textarea
@@ -65,7 +65,7 @@ export default function Step4Questions({ onNext, onBack }: Step4QuestionsProps) 
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">
+          <label className="block text-sm font-medium text-gray-300 mb-2">
             What worries you the most about starting your business in Espoo?
           </label>
           <textarea
@@ -78,7 +78,7 @@ export default function Step4Questions({ onNext, onBack }: Step4QuestionsProps) 
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">
+          <label className="block text-sm font-medium text-gray-300 mb-2">
             When would you ideally want to start operating?
           </label>
           <div className="space-y-2">

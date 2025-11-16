@@ -19,7 +19,7 @@
   }
   
   .card {
-    @apply bg-gray-800 rounded-lg shadow-sm border border-gray-700 p-6;
+    @apply bg-gray-800 rounded-lg shadow-sm border border-gray-700 p-6 text-white;
   }
   
   .input-field {

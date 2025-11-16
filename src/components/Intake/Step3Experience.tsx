@@ -53,14 +53,14 @@ export default function Step3Experience({ onNext, onBack }: Step3ExperienceProps
 
   return (
     <div className="max-w-3xl mx-auto">
-      <h2 className="text-2xl font-bold text-gray-900 mb-2">Experience & knowledge level</h2>
-      <p className="text-gray-600 mb-8">
+      <h2 className="text-2xl font-bold text-white mb-2">Experience & knowledge level</h2>
+      <p className="text-gray-300 mb-8">
         Help us adapt the depth of explanations and roadmap complexity to your needs.
       </p>
 
       <form onSubmit={handleSubmit} className="space-y-6">
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">
+          <label className="block text-sm font-medium text-gray-300 mb-2">
             How familiar are you with Finnish business procedures?
           </label>
           <div className="space-y-2">
@@ -81,7 +81,7 @@ export default function Step3Experience({ onNext, onBack }: Step3ExperienceProps
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">
+          <label className="block text-sm font-medium text-gray-300 mb-2">
             Which topics do you want help with? (Select all that apply)
           </label>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -90,8 +90,8 @@ export default function Step3Experience({ onNext, onBack }: Step3ExperienceProps
                 key={topic.value}
                 className={`card cursor-pointer transition-all ${
                   formData.selectedTopics.includes(topic.value)
-                    ? 'border-primary-500 bg-primary-50'
-                    : 'hover:border-gray-300'
+                    ? 'border-primary-500 bg-primary-900/30'
+                    : 'hover:border-gray-500 border-gray-700'
                 }`}
               >
                 <input
@@ -100,13 +100,13 @@ export default function Step3Experience({ onNext, onBack }: Step3ExperienceProps
                   onChange={() => toggleTopic(topic.value)}
                   className="mr-2"
                 />
-                <span>{topic.label}</span>
+                <span className="text-white">{topic.label}</span>
               </label>
             ))}
           </div>
           {formData.selectedTopics.includes('something-else') && (
             <div className="mt-4">
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-medium text-gray-300 mb-2">
                 Please specify
               </label>
               <input
@@ -125,7 +125,7 @@ export default function Step3Experience({ onNext, onBack }: Step3ExperienceProps
                 .map((topic) => (
                   <span
                     key={topic}
-                    className="px-3 py-1 bg-primary-100 text-primary-700 rounded-full text-sm"
+                    className="px-3 py-1 bg-primary-600 text-white rounded-full text-sm"
                   >
                     {topics.find((t) => t.value === topic)?.label}
                   </span>
@@ -135,7 +135,7 @@ export default function Step3Experience({ onNext, onBack }: Step3ExperienceProps
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">
+          <label className="block text-sm font-medium text-gray-300 mb-2">
             Have you already written a business plan?
           </label>
           <div className="space-y-2">
@@ -153,7 +153,7 @@ export default function Step3Experience({ onNext, onBack }: Step3ExperienceProps
                   onChange={(e) => setFormData({ ...formData, businessPlanStatus: e.target.value as Experience['businessPlanStatus'] })}
                   className="mr-2"
                 />
-                <span>{option.label}</span>
+                <span className="text-gray-300">{option.label}</span>
               </label>
             ))}
           </div>

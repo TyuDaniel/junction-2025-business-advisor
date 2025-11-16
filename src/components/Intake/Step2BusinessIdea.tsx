@@ -54,14 +54,14 @@ export default function Step2BusinessIdea({ onNext, onBack }: Step2BusinessIdeaP
 
   return (
     <div className="max-w-3xl mx-auto">
-      <h2 className="text-2xl font-bold text-gray-900 mb-2">Your business idea</h2>
-      <p className="text-gray-600 mb-8">
+      <h2 className="text-2xl font-bold text-white mb-2">Your business idea</h2>
+      <p className="text-gray-300 mb-8">
         Tell us about your business concept so we can tailor your roadmap.
       </p>
 
       <form onSubmit={handleSubmit} className="space-y-6">
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">
+          <label className="block text-sm font-medium text-gray-300 mb-2">
             What is the name of your idea or company? (optional)
           </label>
           <input
@@ -74,7 +74,7 @@ export default function Step2BusinessIdea({ onNext, onBack }: Step2BusinessIdeaP
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">
+          <label className="block text-sm font-medium text-gray-300 mb-2">
             In one or two sentences, describe your business idea.
           </label>
           <textarea
@@ -88,7 +88,7 @@ export default function Step2BusinessIdea({ onNext, onBack }: Step2BusinessIdeaP
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">
+          <label className="block text-sm font-medium text-gray-300 mb-2">
             Which best describes your business type?
           </label>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -97,8 +97,8 @@ export default function Step2BusinessIdea({ onNext, onBack }: Step2BusinessIdeaP
                 key={type.value}
                 className={`card cursor-pointer transition-all ${
                   formData.businessType === type.value
-                    ? 'border-primary-500 bg-primary-50'
-                    : 'hover:border-gray-300'
+                    ? 'border-primary-500 bg-primary-900/30'
+                    : 'hover:border-gray-500 border-gray-700'
                 }`}
               >
                 <input
@@ -109,14 +109,14 @@ export default function Step2BusinessIdea({ onNext, onBack }: Step2BusinessIdeaP
                   onChange={(e) => setFormData({ ...formData, businessType: e.target.value as BusinessIdea['businessType'] })}
                   className="mr-2"
                 />
-                <span>{type.label}</span>
+                <span className="text-white">{type.label}</span>
               </label>
             ))}
           </div>
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">
+          <label className="block text-sm font-medium text-gray-300 mb-2">
             Do you already know your legal company form in Finland?
           </label>
           <div className="space-y-2">
@@ -130,14 +130,14 @@ export default function Step2BusinessIdea({ onNext, onBack }: Step2BusinessIdeaP
                   onChange={(e) => setFormData({ ...formData, legalForm: e.target.value as BusinessIdea['legalForm'] })}
                   className="mr-2"
                 />
-                <span>{form.label}</span>
+                <span className="text-gray-300">{form.label}</span>
               </label>
             ))}
           </div>
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">
+          <label className="block text-sm font-medium text-gray-300 mb-2">
             What stage are you at?
           </label>
           <div className="space-y-2">
@@ -151,7 +151,7 @@ export default function Step2BusinessIdea({ onNext, onBack }: Step2BusinessIdeaP
                   onChange={(e) => setFormData({ ...formData, stage: e.target.value as BusinessIdea['stage'] })}
                   className="mr-2"
                 />
-                <span>{stage.label}</span>
+                <span className="text-gray-300">{stage.label}</span>
               </label>
             ))}
           </div>
