@@ -18,10 +18,11 @@ export default function Step5Review({ onBack, onEditStep }: Step5ReviewProps) {
 
   const handleGenerate = () => {
     setIsGenerating(true);
-    // Simulate AI generation delay
+    // Simulate AI generation delay (8-12 seconds for realistic processing time)
+    const loadingTime = Math.floor(Math.random() * 4000) + 8000; // Random between 8000-12000ms
     setTimeout(() => {
       navigate('/results');
-    }, 2500);
+    }, loadingTime);
   };
 
   const formatValue = (value: any): string => {
